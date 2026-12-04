@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AI Mode Optimizer</title>
+	<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+	<div class="header">
+		<h2>AI Mode Optimizer</h2>
+		<p class="subtitle">Управление лимитом и прокруткой</p>
+	</div>
+
+	<div class="settings-group">
+		<div class="setting-item">
+			<div class="setting-label">
+				<label for="initialVisible">Стартовое число сообщений</label>
+				<span class="setting-desc">Сколько последних сообщений видно при открытии чата</span>
+			</div>
+			<input type="number" id="initialVisible" min="1" max="50" value="3">
+		</div>
+
+		<div class="setting-item">
+			<div class="setting-label">
+				<label for="stepSize">Шаг раскрытия (+N)</label>
+				<span class="setting-desc">Сколько сообщений добавлять за один шаг</span>
+			</div>
+			<input type="number" id="stepSize" min="1" max="25" value="3">
+		</div>
+
+		<div class="setting-item">
+			<div class="setting-label">
+				<label for="maxVisibleLimit">Контролируемый лимит на экране</label>
+				<span class="setting-desc">Максимум сообщений в DOM (по умолчанию 6)</span>
+			</div>
+			<input type="number" id="maxVisibleLimit" min="2" max="100" value="6">
+		</div>
+
+		<div class="setting-toggle">
+			<div class="toggle-info">
+				<span class="toggle-title">Умная автопрокрутка</span>
+				<span class="setting-desc">Подгружать сообщения автоматически при прокрутке</span>
+			</div>
+			<label class="switch">
+				<input type="checkbox" id="smartScroll" checked>
+				<span class="slider"></span>
+			</label>
+		</div>
+	</div>
+
+	<div class="footer">
+		<div class="footer-actions">
+			<button id="saveBtn" class="primary-btn">Сохранить</button>
+			<button id="toggleExpandBtn" class="secondary-btn" type="button">Показать все</button>
+		</div>
+		<span id="saveStatus" class="save-status"></span>
+	</div>
+
+	<script src="popup.js"></script>
+</body>
+</html>

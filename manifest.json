@@ -1,0 +1,35 @@
+{
+	"manifest_version": 3,
+	"name": "Google AI Mode Optimizer",
+	"version": "1.0.0",
+	"description": "Оптимизация производительности поиска Google в режиме ИИ: скрытие старых сообщений, умная прокрутка и устранение задержек ввода.",
+	"permissions": [
+		"storage",
+		"activeTab"
+	],
+	"content_scripts": [
+		{
+			"matches": [
+				"*://*.google.com/*",
+				"*://*.google.ru/*",
+				"*://*.google.nl/*",
+				"*://*.google.de/*",
+				"*://*.google.by/*",
+				"*://*.google.kz/*",
+				"*://*.google.com.ua/*",
+				"file:///*"
+			],
+			"js": [
+				"content.js"
+			],
+			"css": [
+				"content.css"
+			],
+			"run_at": "document_idle"
+		}
+	],
+	"action": {
+		"default_popup": "popup.html",
+		"default_title": "Настройки AI Mode Optimizer"
+	}
+}
